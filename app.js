@@ -2,16 +2,13 @@ const redButton = document.querySelector(".btn-1");
 const greenButton = document.querySelector(".btn-2");
 const yellowButton = document.querySelector(".btn-3");
 
-console.log(redButton.style.backgroundColor);
+function changeBackgroundColor(e) {
+    const body = document.querySelector("body");
+    const ElementClicked = e.target;
 
-redButton.addEventListener("click", (e) => {
-    console.log(e.target);
-    
-    document.body.style.backgroundColor = redButton.style.backgroundColor;
-});
-greenButton.addEventListener("click", () => {
-    document.body.style.backgroundColor = greenButton.style.backgroundColor;
-});
-yellowButton.addEventListener("click", () => {
-    document.body.style.backgroundColor = yellowButton.style.backgroundColor;
-});
+    body.style.backgroundColor = ElementClicked.style.backgroundColor;
+};
+
+redButton.addEventListener("click", changeBackgroundColor);
+greenButton.addEventListener("click", changeBackgroundColor);
+yellowButton.addEventListener("click", changeBackgroundColor);
